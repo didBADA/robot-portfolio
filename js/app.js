@@ -100,7 +100,7 @@
   /* ---------- 프로젝트 카드 ---------- */
   const projectCard = (p) => `
     <a class="card project-card reveal" href="project.html?id=${encodeURIComponent(p.id)}">
-      <div class="project-media">${media(p)}${p.status ? statusBadge(p.status) : ""}</div>
+      <div class="project-media">${media(p)}${p.status ? statusBadge(p.status) : ""}${p.award ? `<span class="award-badge">🏆 ${esc(p.award.short || p.award.title)}</span>` : ""}</div>
       <div class="project-body">
         <span class="cat">${esc(p.category)}</span>
         <h3>${esc(p.title)}${p.subtitle ? `<small>${esc(p.subtitle)}</small>` : ""}</h3>
@@ -208,6 +208,7 @@
             <div class="breadcrumb"><a href="projects.html">프로젝트</a>${p.category ? ` / ${esc(p.category)}` : ""}</div>
             <h1 style="font-size:clamp(32px,4.2vw,50px);letter-spacing:-.03em;line-height:1.15;margin:14px 0 6px">${esc(p.title)}</h1>
             ${p.subtitle ? `<p style="color:var(--muted);margin:0 0 4px;font-size:18px">${esc(p.subtitle)}</p>` : ""}
+            ${p.award ? `<div class="award-banner"><span class="award-icon">🏆</span><div><b>${esc(p.award.title)}</b><span>${esc(p.award.detail || "")}</span></div></div>` : ""}
             <div class="meta-row">${p.status ? statusBadge(p.status) : ""}${p.period ? `<span class="chip">${esc(p.period)}</span>` : ""}${EVIDENCE[p.evidence] ? `<span class="evidence">${EVIDENCE[p.evidence]}</span>` : ""}</div>
             <p style="color:var(--ink-2);font-size:17px">${esc(p.summary)}</p>
             <div class="tags" style="margin-top:14px">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
