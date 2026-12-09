@@ -180,9 +180,10 @@
     const sections = [
       ["goal", "프로젝트 목표", text(p.goal)],
       ["problem", "해결하려는 문제", text(p.problem)],
+      ...(p.role ? [["role", "내 역할", `<p><b>${esc(p.role.title)}</b></p>` + list(p.role.items)]] : []),
       ["hardware", "하드웨어 구성", list(p.hardware) + (p.tables || []).map(table).join("")],
       ["software", "소프트웨어 구조", list(p.software)],
-      ["control", "제어 알고리즘", text(p.control)],
+      ["control", p.controlTitle || "제어 알고리즘", text(p.control)],
       ["process", "개발 과정", p.process?.length ? `<ol class="steps">${p.process.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : text("")],
       ["lessons", "시행착오와 개선", list(p.lessons)],
       [
@@ -209,7 +210,7 @@
             <h1 style="font-size:clamp(32px,4.2vw,50px);letter-spacing:-.03em;line-height:1.15;margin:14px 0 6px">${esc(p.title)}</h1>
             ${p.subtitle ? `<p style="color:var(--muted);margin:0 0 4px;font-size:18px">${esc(p.subtitle)}</p>` : ""}
             ${p.award ? `<div class="award-banner"><span class="award-icon">🏆</span><div><b>${esc(p.award.title)}</b><span>${esc(p.award.detail || "")}</span></div></div>` : ""}
-            <div class="meta-row">${p.status ? statusBadge(p.status) : ""}${p.period ? `<span class="chip">${esc(p.period)}</span>` : ""}${EVIDENCE[p.evidence] ? `<span class="evidence">${EVIDENCE[p.evidence]}</span>` : ""}</div>
+            <div class="meta-row">${p.status ? statusBadge(p.status) : ""}${p.period ? `<span class="chip">${esc(p.period)}</span>` : ""}${p.role ? `<span class="chip role-chip">내 역할 · ${esc(p.role.title)}</span>` : ""}${EVIDENCE[p.evidence] ? `<span class="evidence">${EVIDENCE[p.evidence]}</span>` : ""}</div>
             <p style="color:var(--ink-2);font-size:17px">${esc(p.summary)}</p>
             <div class="tags" style="margin-top:14px">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
           </div>
@@ -221,7 +222,7 @@
                 .map(
                   (g) =>
                     g.video
-                      ? `<figure><div class="gallery-video"><video src="${esc(g.video)}"${g.poster ? ` poster="${esc(g.poster)}"` : ""} controls muted playsinline preload="metadata"></video></div><figcaption>▶ ${esc(g.caption)}</figcaption></figure>`
+                      ? `<figure${g.wide ? ` class="wide video-wide"` : ""}><div class="gallery-video"><video src="${esc(g.video)}"${g.poster ? ` poster="${esc(g.poster)}"` : ""} controls muted playsinline preload="metadata"></video></div><figcaption>▶ ${esc(g.caption)}</figcaption></figure>`
                       : `<figure${g.wide ? ` class="wide"` : ""}><a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></a><figcaption>${esc(g.caption)}</figcaption></figure>`
                 )
                 .join("")}</div>`

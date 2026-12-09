@@ -398,3 +398,6 @@ section.block.alt { background: var(--surface); border-top: 1px solid var(--line
 .award-banner .award-icon { font-size: 30px; line-height: 1; }
 .award-banner b { display: block; font-size: 17px; color: #5a3e00; }
 .award-banner span { font-size: 14px; color: #7a5a10; }
+.role-chip { color: var(--accent-ink); background: var(--accent-soft); border-color: #c9dcfd; font-weight: 600; }
+.gallery figure.video-wide { grid-column: 1 / -1; }
+.gallery figure.video-wide video { aspect-ratio: 1786 / 960; object-fit: contain; }
